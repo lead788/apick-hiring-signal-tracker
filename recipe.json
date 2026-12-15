@@ -42,11 +42,17 @@
       "fmt": "num"
     },
     {
-      "name": "신호",
+      "name": "상위 기업",
       "path": [
-        "signal",
-        "trend"
+        "companies.0.company"
       ]
+    },
+    {
+      "name": "상위 기업 공고 수",
+      "path": [
+        "companies.0.postings"
+      ],
+      "fmt": "num"
     }
   ],
   "summary": [
