@@ -1,0 +1,67 @@
+{
+  "id": "apick-hiring-signal-tracker",
+  "bin": "hiring-signal-tracker",
+  "title": "채용 신호 추적기",
+  "description": "키워드별 채용공고 건수 변화를 기록해 기업의 확장·축소 신호를 추적합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "keyword"
+  },
+  "options": [
+    {
+      "name": "count",
+      "help": "개수",
+      "default": "20"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/hiring_signal",
+      "params": {
+        "keyword": "{input}",
+        "limit": "{opt.count}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "회사",
+      "path": [
+        "$input"
+      ]
+    },
+    {
+      "name": "공고 수",
+      "path": [
+        "count",
+        "total",
+        "posting_count"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "신호",
+      "path": [
+        "signal",
+        "trend"
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "changed",
+      "title": "변동 회사"
+    }
+  ],
+  "watch": {
+    "key": [
+      "회사"
+    ],
+    "fields": [
+      "공고 수"
+    ],
+    "markFirstRun": true
+  }
+}

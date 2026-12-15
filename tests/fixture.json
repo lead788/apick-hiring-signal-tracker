@@ -1,0 +1,36 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "예시주식회사"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/hiring_signal": {
+      "count": 14,
+      "signal": "증가",
+      "cost": 40
+    }
+  },
+  "expect": {
+    "공고 수": 14,
+    "신호": "증가"
+  },
+  "expectedRows": [
+    {
+      "입력값": "예시주식회사",
+      "회사": "예시주식회사",
+      "공고 수": 14,
+      "신호": "증가",
+      "처리상태": "완료",
+      "변동": "신규"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/hiring_signal"
+  ],
+  "expectedFirstParams": {
+    "keyword": "예시주식회사",
+    "limit": "20"
+  }
+}
